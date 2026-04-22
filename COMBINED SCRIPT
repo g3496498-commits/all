@@ -1,0 +1,64 @@
+--[[ 
+    COMBINED SCRIPT
+    1. Camera/Resolution tweak
+    2. Auto Shiftlock
+    3. FPS Booster
+]]
+
+-------------------------
+-- 1. RESOLUTION / CAMERA
+-------------------------
+getgenv().Resolution = { [".gg/scripters"] = 0.70 }
+
+local Camera = workspace.CurrentCamera
+
+if getgenv().gg_scripters == nil then
+    game:GetService("RunService").RenderStepped:Connect(function()
+        Camera.CFrame = Camera.CFrame * CFrame.new(
+            0, 0, 0,
+            1, 0, 0,
+            0, getgenv().Resolution[".gg/scripters"], 0,
+            0, 0, 1
+        )
+    end)
+end
+
+getgenv().gg_scripters = "Aori0001"
+
+-------------------------
+-- 2. AUTO SHIFTLOCK
+-------------------------
+loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/g3496498-commits/auto-shiftlock/refs/heads/main/auto-shiftlock-volleyball%20legends"
+))()
+
+-------------------------
+-- 3. FPS BOOSTER
+-------------------------
+_G.Settings = {
+    Players = {
+        ["Ignore Me"] = true,
+        ["Ignore Others"] = true
+    },
+    Meshes = {
+        Destroy = false,
+        LowDetail = true
+    },
+    Images = {
+        Invisible = true,
+        LowDetail = false,
+        Destroy = false,
+    },
+    ["No Particles"] = true,
+    ["No Camera Effects"] = true,
+    ["No Explosions"] = true,
+    ["No Clothes"] = true,
+    ["Low Water Graphics"] = true,
+    ["No Shadows"] = true,
+    ["Low Rendering"] = true,
+    ["Low Quality Parts"] = true
+}
+
+loadstring(game:HttpGet(
+    "https://raw.githubusercontent.com/CasperFlyModz/discord.gg-rips/main/FPSBooster.lua"
+))()
